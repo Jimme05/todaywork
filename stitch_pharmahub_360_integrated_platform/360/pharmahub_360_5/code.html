@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ชำระเงิน - PharmaHub 360</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#e5eeff",
+                        "on-primary-container": "#90a8ff",
+                        "secondary-container": "#6cf8bb",
+                        "error": "#ba1a1a",
+                        "secondary": "#006c49",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-background": "#0b1c30",
+                        "surface-container-low": "#eff4ff",
+                        "outline": "#757682",
+                        "on-tertiary-container": "#ef9900",
+                        "tertiary-container": "#5c3800",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "primary-container": "#1e3a8a",
+                        "on-secondary-fixed": "#002113",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-surface-variant": "#444651",
+                        "inverse-surface": "#213145",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-tint": "#4059aa",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#0b1c30",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-error": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "surface-dim": "#cbdbf5",
+                        "outline-variant": "#c5c5d3",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-secondary-container": "#00714d",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#00236f",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#b6c4ff",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "tertiary": "#3e2400",
+                        "on-primary-fixed": "#00164e",
+                        "primary-fixed": "#dce1ff",
+                        "tertiary-fixed": "#ffddb8",
+                        "surface-container-highest": "#d3e4fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "1rem",
+                        "md": "1.5rem",
+                        "lg": "2rem",
+                        "xs": "0.5rem",
+                        "margin-mobile": "1rem",
+                        "gutter": "1.5rem",
+                        "base": "4px",
+                        "margin-desktop": "2.5rem",
+                        "xl": "3rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "code-md": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col">
+<!-- Header for Transactional Page (Simplified TopNavBar) -->
+<header class="bg-surface border-b border-outline-variant docked full-width top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 max-w-[1280px] mx-auto">
+<div class="flex items-center gap-xs text-primary cursor-pointer">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+<span class="font-label-md text-label-md hidden md:inline">กลับไปที่ตะกร้า (Back to Cart)</span>
+</div>
+<div class="text-headline-md font-headline-md text-primary tracking-tight">
+                PharmaHub 360
+            </div>
+<div class="flex items-center gap-sm text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="lock" data-weight="fill" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span class="font-label-sm text-label-sm hidden md:inline">Secure Checkout</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow container mx-auto px-margin-mobile md:px-margin-desktop py-lg max-w-[1280px]">
+<div class="mb-lg">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background">ชำระเงิน</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-base">กรุณาตรวจสอบข้อมูลและยืนยันคำสั่งซื้อของคุณ</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Details -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- Shipping Address Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+<div class="flex items-center justify-between mb-sm">
+<h2 class="font-headline-md text-headline-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+                            ที่อยู่จัดส่ง
+                        </h2>
+<button class="font-label-md text-label-md text-primary hover:text-on-primary-fixed-variant transition-colors">เปลี่ยน</button>
+</div>
+<div class="bg-surface-container-low rounded-lg p-sm border border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface">สมชาย ใจดี (Somchai Jaidee)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-base">
+                            123/45 ถนนสุขุมวิท ซอย 21 (อโศก),<br/>
+                            แขวงคลองเตยเหนือ, เขตวัฒนา,<br/>
+                            กรุงเทพมหานคร 10110<br/>
+                            โทร: 081-234-5678
+                        </p>
+</div>
+</section>
+<!-- Cart Items Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+<h2 class="font-headline-md text-headline-md flex items-center gap-xs mb-sm">
+<span class="material-symbols-outlined text-primary" data-icon="medication">medication</span>
+                        รายการสินค้า
+                    </h2>
+<div class="flex gap-md py-sm border-b border-outline-variant last:border-0">
+<div class="w-[80px] h-[80px] rounded-lg bg-surface-variant overflow-hidden shrink-0 border border-outline-variant">
+<img alt="Probiotics Bottle" class="w-full h-full object-cover" data-alt="A clean, clinical studio shot of a white pharmaceutical bottle labeled 'Probiotics P013'. The bottle is set against a bright, minimalist light-grey background. Soft, diffused overhead lighting creates a professional, sterile health-care aesthetic. The overall mood is modern, authoritative, and trustworthy, utilizing a palette of crisp whites and subtle blues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf_GbaggOjqDJUKc6WJNfT3CPUiXElhJJug8C5GBLmBOCY3mgB57wZ9k-nWWVyLqG59w5eYKpHOucJxtAL9vBljbO_uINVmygoZc389wROnPmoSp_td-I3riH5uzwElnLkubjx7SRRqhsp5vzDDFFk0xIwO57aUMknWXcHjZfI46ijxIo2Vfj5mJv2JBWnaXA271wXVc3PlFSzkHFJgIo9TYynZaP3ZPrTVAKYGP1UCgSQCBh_qJYlawR823hR0uV6D6F6Z6EjpAdO"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface">Probiotics P013 - Advanced Flora Balance</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">30 Capsules / Dietary Supplement</p>
+</div>
+<div class="flex justify-between items-end mt-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant">จำนวน: 1</span>
+<span class="font-label-md text-label-md text-on-surface">฿1,250.00</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Payment Method Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+<h2 class="font-headline-md text-headline-md flex items-center gap-xs mb-sm">
+<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
+                        วิธีการชำระเงิน
+                    </h2>
+<div class="bg-primary-fixed border border-primary rounded-lg p-sm flex items-center justify-between cursor-default">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 bg-surface rounded flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary" data-icon="qr_code_scanner">qr_code_scanner</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-primary-fixed">พร้อมเพย์ (PromptPay)</p>
+<p class="font-body-sm text-body-sm text-on-primary-fixed-variant">สแกน QR Code เพื่อชำระเงิน</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</section>
+</div>
+<!-- Right Column: Order Summary -->
+<div class="lg:col-span-4">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm sticky top-24">
+<h2 class="font-headline-md text-headline-md mb-sm border-b border-outline-variant pb-sm">สรุปคำสั่งซื้อ</h2>
+<div class="flex flex-col gap-sm py-sm border-b border-outline-variant">
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">ยอดรวมสินค้า (1 ชิ้น)</span>
+<span class="font-body-md text-body-md text-on-surface">฿1,250.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant flex items-center gap-xs">
+                                ค่าจัดส่ง
+                                <span class="material-symbols-outlined text-[16px]" data-icon="local_shipping">local_shipping</span>
+</span>
+<span class="font-body-md text-body-md text-on-surface">฿50.00</span>
+</div>
+</div>
+<div class="flex justify-between items-center py-md">
+<span class="font-headline-md text-headline-md text-on-surface">ยอดชำระสุทธิ</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">฿1,300.00</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center mb-md">
+                        การดำเนินการต่อแสดงว่าคุณยอมรับ <a class="text-primary hover:underline" href="#">ข้อกำหนดและเงื่อนไข</a> ของเรา
+                    </p>
+<button class="w-full h-[44px] bg-primary text-on-primary font-label-md text-label-md rounded-lg flex items-center justify-center gap-xs hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+                        ยืนยันคำสั่งซื้อ (Confirm Order)
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Inline script for basic interaction (e.g., button click simulation)
+        document.querySelector('button.bg-primary').addEventListener('click', function() {
+            this.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="sync">sync</span> กำลังประมวลผล...';
+            this.classList.add('opacity-80', 'cursor-not-allowed');
+            setTimeout(() => {
+                // Simulate redirect to order confirmation/QR page
+                alert('Order creation simulated. Redirecting to PromptPay QR...');
+                this.innerHTML = '<span class="material-symbols-outlined" data-icon="lock">lock</span> ยืนยันคำสั่งซื้อ (Confirm Order)';
+                this.classList.remove('opacity-80', 'cursor-not-allowed');
+            }, 1500);
+        });
+    </script>
+</body></html>

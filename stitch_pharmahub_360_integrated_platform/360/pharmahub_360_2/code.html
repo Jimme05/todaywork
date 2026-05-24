@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PharmaHub 360 - Customer Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "inverse-primary": "#b6c4ff",
+                        "surface-tint": "#4059aa",
+                        "surface-dim": "#cbdbf5",
+                        "error-container": "#ffdad6",
+                        "primary": "#00236f",
+                        "outline": "#757682",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffddb8",
+                        "inverse-surface": "#213145",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container": "#e5eeff",
+                        "on-error": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "outline-variant": "#c5c5d3",
+                        "on-error-container": "#93000a",
+                        "secondary": "#006c49",
+                        "on-secondary-fixed": "#002113",
+                        "secondary-container": "#6cf8bb",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "primary-container": "#1e3a8a",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary-container": "#5c3800",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary-container": "#ef9900",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#00164e",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#f8f9ff",
+                        "background": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "primary-fixed": "#dce1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary-container": "#90a8ff",
+                        "on-surface-variant": "#444651",
+                        "on-secondary-container": "#00714d",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary": "#3e2400",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary-fixed-variant": "#005236"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "md": "1.5rem",
+                        "base": "4px",
+                        "sm": "1rem",
+                        "lg": "2rem",
+                        "margin-mobile": "1rem",
+                        "margin-desktop": "2.5rem",
+                        "gutter": "1.5rem",
+                        "xs": "0.5rem",
+                        "xl": "3rem"
+                    },
+                    fontFamily: {
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "code-md": ["JetBrains Mono"]
+                    },
+                    fontSize: {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Scrollbar for horizontal scroll sections */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col font-body-md">
+<!-- Shared Component: TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface border-b border-outline-variant">
+<!-- Brand & Search Container -->
+<div class="flex items-center gap-md">
+<span class="text-headline-md font-headline-md text-primary">PharmaHub 360</span>
+<div class="hidden md:flex items-center bg-surface-container-low rounded-full px-sm py-xs border border-outline-variant focus-within:border-primary transition-colors w-[240px]">
+<span class="material-symbols-outlined text-outline text-[20px] mr-xs">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full p-0" placeholder="ค้นหาตัวยา..." type="text"/>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="hidden md:flex items-center gap-lg">
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors" href="#">Health Profile</a>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-sm md:gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors w-10 h-10 flex items-center justify-center rounded-full">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-low overflow-hidden border border-outline-variant" title="Account">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop pt-[88px] pb-xl flex flex-col gap-xl">
+<!-- Hero / Greeting -->
+<header class="flex flex-col gap-xs mt-md">
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight">สวัสดีคุณเอ</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                พร้อมดูแลสุขภาพของคุณวันนี้ ดูรายการยาประจำตัวและคำแนะนำพิเศษที่เราเตรียมไว้สำหรับคุณ
+            </p>
+</header>
+<!-- Section: Your Regular Medications (Bento Layout) -->
+<section class="flex flex-col gap-md">
+<div class="flex justify-between items-end">
+<h2 class="font-headline-md text-headline-md text-on-background">ยาประจำตัวของคุณ</h2>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">ดูทั้งหมด</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Med Card 1 -->
+<div class="bg-surface border border-outline-variant rounded-xl p-md flex flex-col gap-sm hover:shadow-[0px_4px_12px_rgba(30,58,138,0.05)] transition-all group">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined fill text-[24px]">pill</span>
+</div>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded-full font-label-sm text-label-sm">ใกล้หมด</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-background">Loratadine 10mg</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1 เม็ด หลังอาหารเช้า</p>
+</div>
+<button class="mt-xs w-full bg-primary text-on-primary font-label-md text-label-md py-2 rounded-lg opacity-90 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-xs min-h-[44px]">
+<span class="material-symbols-outlined text-[18px]">autorenew</span> สั่งซื้อเพิ่ม
+                    </button>
+</div>
+<!-- Med Card 2 -->
+<div class="bg-surface border border-outline-variant rounded-xl p-md flex flex-col gap-sm hover:shadow-[0px_4px_12px_rgba(30,58,138,0.05)] transition-all group">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined fill text-[24px]">medication_liquid</span>
+</div>
+<span class="bg-surface-variant text-on-surface-variant px-2 py-1 rounded-full font-label-sm text-label-sm">คงเหลือ 15 วัน</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-background">Cetirizine Syrup</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1 ช้อนชา ก่อนนอน</p>
+</div>
+<button class="mt-xs w-full border border-outline text-primary font-label-md text-label-md py-2 rounded-lg hover:bg-surface-container-low transition-colors flex items-center justify-center gap-xs min-h-[44px]">
+                        ตรวจสอบจำนวน
+                    </button>
+</div>
+</div>
+</section>
+<!-- Section: Search by Symptoms (Pill cluster / Glassmorphic hints) -->
+<section class="flex flex-col gap-md bg-surface-container-low -mx-margin-mobile px-margin-mobile py-lg md:mx-0 md:px-lg md:rounded-xl">
+<h2 class="font-headline-md text-headline-md text-on-background">ค้นหาตามอาการ</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-sm">
+<button class="flex flex-col items-center justify-center gap-xs p-sm bg-surface border border-outline-variant rounded-xl hover:border-primary hover:text-primary transition-colors text-on-surface-variant min-h-[88px]">
+<span class="material-symbols-outlined text-[32px]">sick</span>
+<span class="font-label-sm text-label-sm">ไข้หวัด</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-xs p-sm bg-surface border border-outline-variant rounded-xl hover:border-primary hover:text-primary transition-colors text-on-surface-variant min-h-[88px]">
+<span class="material-symbols-outlined text-[32px]">coronavirus</span>
+<span class="font-label-sm text-label-sm">ภูมิแพ้</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-xs p-sm bg-surface border border-outline-variant rounded-xl hover:border-primary hover:text-primary transition-colors text-on-surface-variant min-h-[88px]">
+<span class="material-symbols-outlined text-[32px]">water_drop</span>
+<span class="font-label-sm text-label-sm">ตาแห้ง</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-xs p-sm bg-surface border border-outline-variant rounded-xl hover:border-primary hover:text-primary transition-colors text-on-surface-variant min-h-[88px]">
+<span class="material-symbols-outlined text-[32px]">gastroenterology</span>
+<span class="font-label-sm text-label-sm">ทางเดินอาหาร</span>
+</button>
+<button class="hidden lg:flex flex-col items-center justify-center gap-xs p-sm bg-surface border border-outline-variant rounded-xl hover:border-primary hover:text-primary transition-colors text-on-surface-variant min-h-[88px]">
+<span class="material-symbols-outlined text-[32px]">local_pharmacy</span>
+<span class="font-label-sm text-label-sm">ปฐมพยาบาล</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-xs p-sm bg-surface border border-outline-variant rounded-xl hover:border-primary hover:text-primary transition-colors text-on-surface-variant min-h-[88px]">
+<span class="material-symbols-outlined text-[32px]">grid_view</span>
+<span class="font-label-sm text-label-sm">ดูทั้งหมด</span>
+</button>
+</div>
+</section>
+<!-- Section: Recommended for Allergy (Product Grid) -->
+<section class="flex flex-col gap-md">
+<h2 class="font-headline-md text-headline-md text-on-background">แนะนำสำหรับอาการแพ้อากาศของคุณ</h2>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-sm md:gap-gutter">
+<!-- Product Card 1 -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col hover:shadow-[0px_4px_12px_rgba(30,58,138,0.05)] transition-shadow group relative">
+<div class="absolute top-2 right-2 z-10 bg-surface-container-highest w-8 h-8 rounded-full flex items-center justify-center cursor-pointer hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</div>
+<div class="aspect-square bg-surface-container-lowest w-full relative overflow-hidden" data-alt="A clean, modern studio shot of a sleek nasal allergy spray bottle resting on a pristine white surface. Soft, high-key lighting creates a clinical, authoritative yet approachable atmosphere. The overall palette is dominated by stark whites, subtle grays, and a pop of authoritative primary navy blue from the label, aligning with a professional pharmacy brand." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA4kdfcGYsKzjU1iKN7xrNnUSzFcJpwwkx0sFyyEelbMhcNrXH9JVLMpU_oHCNmoK0L9_Da4ljfmg6zcW8i4x01OHKnkefeOp3y_kVW4GmdXBdapsyxF4Pmgaq7xlwgjCRTeAx3tp6fQ7ptcnhGa-h4X0mVEVuwXsPAcMDBn65b65c3t5dJxKQzP2o1ef-gtwUJZUg7Q3nAFV-58G-4_W2a_vKUNdRU8SttIJJTLN6OBP0Sta39gngdO7v_ZARCca9Khsnhj1SQjIBm'); background-size: cover; background-position: center;">
+</div>
+<div class="p-sm flex flex-col flex-1">
+<h3 class="font-label-md text-label-md text-on-background line-clamp-2">Nasal Spray Formula 24h Relief</h3>
+<p class="font-body-sm text-body-sm text-outline mt-xs line-clamp-1">120 Sprays</p>
+<div class="mt-auto pt-md flex justify-between items-center">
+<span class="font-headline-md text-headline-md text-primary">฿280</span>
+<button class="w-8 h-8 rounded-full bg-surface-container-highest text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col hover:shadow-[0px_4px_12px_rgba(30,58,138,0.05)] transition-shadow group relative">
+<div class="absolute top-2 right-2 z-10 bg-surface-container-highest w-8 h-8 rounded-full flex items-center justify-center cursor-pointer hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</div>
+<div class="aspect-square bg-surface-container-lowest w-full relative overflow-hidden" data-alt="A macro product photograph of sterile, modern eye drop vials sitting on a minimalist light blue to white gradient background. The lighting is pristine and diffused, casting very soft ambient shadows to emphasize safety and medical precision. The composition is clean, utilizing expansive white space to highlight the small, clear liquid vials and their subtle navy blue branding accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBHXNCb0Lz-i5xQ_wuQJdzF0tVttlMTjNZ_cK_iwDpumZQxRfO5_6BekIheqYnnQ3n7fbXoM38ocnvPV2_OYxv4It46lb49qyAu7fMGhci3M4DQ7dl1mwgC0L_L0XlKdTLJcNel72D0T33NdwYZi_Mf6G9pCWgQzjFedF_VBKbI_FhuPIFJyAsvDaY6ll-1MNC1Ggh0PKEkDs-RxweHoGvh1553dj8DoK0XZ1LWgSmw-4EhHF_ruONvnM_X19FyQ61O-A7kcUiSAFNA'); background-size: cover; background-position: center;">
+</div>
+<div class="p-sm flex flex-col flex-1">
+<h3 class="font-label-md text-label-md text-on-background line-clamp-2">Soothing Eye Drops for Allergy</h3>
+<p class="font-body-sm text-body-sm text-outline mt-xs line-clamp-1">15 ml</p>
+<div class="mt-auto pt-md flex justify-between items-center">
+<span class="font-headline-md text-headline-md text-primary">฿150</span>
+<button class="w-8 h-8 rounded-full bg-surface-container-highest text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col hover:shadow-[0px_4px_12px_rgba(30,58,138,0.05)] transition-shadow group relative">
+<div class="absolute top-2 right-2 z-10 bg-surface-container-highest w-8 h-8 rounded-full flex items-center justify-center cursor-pointer hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</div>
+<div class="aspect-square bg-surface-container-lowest w-full relative overflow-hidden" data-alt="A minimalist, lifestyle shot of a compact, modern desktop air purifier in a clean, brightly lit room. The device is sleek and white, positioned against a stark white wall with a hint of natural sunlight creating gentle, modern shadows. The visual aesthetic communicates purity, respiratory health, and contemporary clinical design suitable for a premium pharmacy catalog." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDiMv8FQOQ_OcpoTcbSCIrOP4WbEk7gsBT0qRt5WqBnIKZXsKPOnjXABCqeyzssZLfKJ5XcvcK85fr6zS_J9SQdf0LZOfsLvfzaIe7CFncNk13qgpjWzTZsy3BvqaQ3r0o6A0SMejn5-OrSZWqrfVgUKGb_8NEFta4JGI-5u5P1qtxIKkesufjGGKZx46a_T9xa1FmnESbsa9NNOgF48ezhVRUjY6zMguCW4qO70_q2zhNXcgtKiHnZI1hKRVnAAu_MGp6u8ZUhGJ1P'); background-size: cover; background-position: center;">
+</div>
+<div class="p-sm flex flex-col flex-1">
+<h3 class="font-label-md text-label-md text-on-background line-clamp-2">Personal HEPA Air Purifier</h3>
+<p class="font-body-sm text-body-sm text-outline mt-xs line-clamp-1">Desk Size</p>
+<div class="mt-auto pt-md flex justify-between items-center">
+<span class="font-headline-md text-headline-md text-primary">฿1,290</span>
+<button class="w-8 h-8 rounded-full bg-surface-container-highest text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

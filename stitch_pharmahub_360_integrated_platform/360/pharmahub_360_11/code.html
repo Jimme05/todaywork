@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html lang="th" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PharmaHub 360 - ข้อมูลสุขภาพ &amp; ติดตามสถานะ</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#e5eeff",
+                    "on-primary-container": "#90a8ff",
+                    "secondary-container": "#6cf8bb",
+                    "error": "#ba1a1a",
+                    "secondary": "#006c49",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-background": "#0b1c30",
+                    "surface-container-low": "#eff4ff",
+                    "outline": "#757682",
+                    "on-tertiary-container": "#ef9900",
+                    "tertiary-container": "#5c3800",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "primary-container": "#1e3a8a",
+                    "on-secondary-fixed": "#002113",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "on-surface-variant": "#444651",
+                    "inverse-surface": "#213145",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#f8f9ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-tint": "#4059aa",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#0b1c30",
+                    "on-primary-fixed-variant": "#264191",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-error": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "surface-dim": "#cbdbf5",
+                    "outline-variant": "#c5c5d3",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "on-secondary-container": "#00714d",
+                    "surface-container-high": "#dce9ff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#00236f",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#b6c4ff",
+                    "surface-variant": "#d3e4fe",
+                    "on-primary": "#ffffff",
+                    "background": "#f8f9ff",
+                    "tertiary": "#3e2400",
+                    "on-primary-fixed": "#00164e",
+                    "primary-fixed": "#dce1ff",
+                    "tertiary-fixed": "#ffddb8",
+                    "surface-container-highest": "#d3e4fe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "1rem",
+                    "md": "1.5rem",
+                    "lg": "2rem",
+                    "xs": "0.5rem",
+                    "margin-mobile": "1rem",
+                    "gutter": "1.5rem",
+                    "base": "4px",
+                    "margin-desktop": "2.5rem",
+                    "xl": "3rem"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "code-md": ["JetBrains Mono"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}]
+            }
+          }
+        },
+      }
+    </script>
+<style>
+        /* Smooth scrolling and basic resets */
+        html { scroll-behavior: smooth; }
+        body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        
+        /* Custom Stepper Line Animation */
+        .stepper-line-active {
+            background: linear-gradient(to bottom, #00236f 50%, #c5c5d3 50%);
+            background-size: 100% 200%;
+            background-position: top;
+        }
+        
+        /* Glassmorphism utility */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex flex-col">
+<!-- Shared Component: TopNavBar -->
+<nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 bg-surface dark:bg-on-background border-b border-outline-variant dark:border-outline sticky top-0 z-50">
+<!-- Search Bar (Left) -->
+<div class="flex-shrink-0 w-1/3 flex items-center">
+<div class="relative w-full max-w-[240px] hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-2 pl-10 pr-4 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="ค้นหายาหรือเวชภัณฑ์..." type="text"/>
+</div>
+<button class="md:hidden text-on-surface-variant hover:text-primary p-xs rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+<!-- Brand & Navigation (Center) -->
+<div class="flex-shrink-0 flex items-center justify-center gap-lg">
+<a class="text-headline-md font-headline-md text-primary dark:text-secondary-fixed-dim tracking-tight" href="#">PharmaHub 360</a>
+<div class="hidden md:flex items-center gap-md">
+<!-- Active Navigation: Health Profile -->
+<a class="text-primary dark:text-secondary-fixed-dim font-bold border-b-2 border-primary dark:border-secondary-fixed-dim pb-1 font-body-md text-body-md opacity-80 transition-opacity" href="#">Order </a>
+</div>
+</div>
+<!-- Trailing Actions (Right) -->
+<div class="flex-shrink-0 w-1/3 flex items-center justify-end gap-sm">
+<button aria-label="shopping_cart" class="relative p-xs text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="flex items-center gap-xs p-xs pl-sm pr-md bg-surface-container-low hover:bg-surface-variant rounded-full transition-colors border border-outline-variant">
+<img alt="User profile avatar" class="w-6 h-6 rounded-full object-cover" data-alt="A professional, minimalist headshot portrait of an adult individual, used as a user profile avatar. The lighting is soft and flattering, set against a clean, light blue pastel background that matches the brand's surface-container color palette. The aesthetic is clean, trustworthy, and modern, fitting for a healthcare application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5bTypoRjyS9kA6DPTQWliyAph7bc6TcrwsPb2phoXLV75yuGZ3UooCS1kC_c8Bb-TD5jwrfEJdM_VPeVXODxqssnVqpMxhgyo7-6tsW2tTnSesKU1my9HO1Y1wH_f8l4NFZZShkV7KV_VEICDmnZ2sDDQYycINzAtpHzhexMH8CTCesw_VIH9qSuFdxKOjNVAi8L5lqDRloCifVN1wVPT5FynN8opGIG28FUp8YUkwuLuxOP63SFtQRmz5CZ6-ODJ3vLP6RoxOgjk"/>
+<span class="hidden md:inline font-label-md text-label-md text-on-surface">Account</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-lg md:py-xl flex flex-col gap-xl">
+<!-- Personalized Greeting -->
+<header class="flex flex-col gap-base">
+<h1 class="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg text-on-background">ประวัติการสั่งซื้อ</h1>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Order Tracking (8 cols) -->
+<section class="lg:col-span-12 flex flex-col gap-md">
+<div class="overflow-x-auto">
+<div class="inline-block min-w-full align-middle">
+<div class="overflow-hidden border border-outline-variant rounded-xl bg-surface">
+<table class="min-w-full divide-y divide-outline-variant">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-4 text-left font-label-md text-label-md text-on-surface-variant" scope="col">รหัสคำสั่งซื้อ</th>
+<th class="px-6 py-4 text-left font-label-md text-label-md text-on-surface-variant" scope="col">วันที่สั่งซื้อ</th>
+<th class="px-6 py-4 text-left font-label-md text-label-md text-on-surface-variant" scope="col">รายการสินค้า</th>
+<th class="px-6 py-4 text-left font-label-md text-label-md text-on-surface-variant" scope="col">ยอดรวม</th>
+<th class="px-6 py-4 text-left font-label-md text-label-md text-on-surface-variant" scope="col">สถานะ</th>
+<th class="relative px-6 py-4" scope="col">
+<span class="sr-only">รายละเอียด</span>
+</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant bg-surface">
+<!-- Order 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 whitespace-nowrap font-code-md text-code-md text-on-background">#ORD-2023-8842</td>
+<td class="px-6 py-4 whitespace-nowrap font-body-sm text-body-sm text-on-surface-variant">24 ต.ค. 2566</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-background">วิตามินรวมบำรุงประสาท B-Complex Plus... และอีก 2 รายการ</td>
+<td class="px-6 py-4 whitespace-nowrap font-label-md text-label-md text-primary">฿1,250.00</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-tertiary-container">
+                                    รอดำเนินการ
+                                </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-primary font-label-md text-label-md hover:underline">ดูรายละเอียด</button>
+</td>
+</tr>
+<!-- Order 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 whitespace-nowrap font-code-md text-code-md text-on-background">#ORD-2023-8510</td>
+<td class="px-6 py-4 whitespace-nowrap font-body-sm text-body-sm text-on-surface-variant">15 ต.ค. 2566</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-background">ยาแก้แพ้ Loratadine 10mg</td>
+<td class="px-6 py-4 whitespace-nowrap font-label-md text-label-md text-primary">฿150.00</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary-container">
+                                    กำลังจัดส่ง
+                                </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-primary font-label-md text-label-md hover:underline">ดูรายละเอียด</button>
+</td>
+</tr>
+<!-- Order 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4 whitespace-nowrap font-code-md text-code-md text-on-background">#ORD-2023-8205</td>
+<td class="px-6 py-4 whitespace-nowrap font-body-sm text-body-sm text-on-surface-variant">02 ต.ค. 2566</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-background">หน้ากากอนามัย 3 ชั้น (50 ชิ้น) และแอลกอฮอล์เจล</td>
+<td class="px-6 py-4 whitespace-nowrap font-label-md text-label-md text-primary">฿450.00</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm bg-secondary-container text-on-secondary-container">
+                                    สำเร็จ
+                                </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-primary font-label-md text-label-md hover:underline">ดูรายละเอียด</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: Health Profile Snippet (4 cols) -->
+</div>
+</main>
+</body></html>

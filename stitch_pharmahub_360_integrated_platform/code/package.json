@@ -1,0 +1,25 @@
+{
+  "name": "stitch-pharmahub-360",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run nuxt dev",
+    "build": "bun run nuxt build",
+    "preview": "bun run nuxt preview",
+    "lint": "bun run nuxi lint"
+  },
+  "devDependencies": {
+    "@nuxtjs/tailwindcss": "^6.0.0",
+    "@types/node": "^20.11.0",
+    "autoprefixer": "^10.4.19",
+    "drizzle-kit": "^0.31.10",
+    "nuxt": "^4.4.6",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.5",
+    "typescript": "^5.6.2"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.2",
+    "postgres": "^3.4.9"
+  }
+}

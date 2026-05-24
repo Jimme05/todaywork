@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Confirmation - PharmaHub 360</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Design System Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#5c3800",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "primary": "#00236f",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#4059aa",
+                    "on-background": "#0b1c30",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#264191",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-primary-container": "#90a8ff",
+                    "on-secondary-container": "#00714d",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#213145",
+                    "surface-container": "#e5eeff",
+                    "on-primary-fixed": "#00164e",
+                    "error": "#ba1a1a",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#ffddb8",
+                    "surface-dim": "#cbdbf5",
+                    "secondary-fixed": "#6ffbbe",
+                    "outline": "#757682",
+                    "surface-bright": "#f8f9ff",
+                    "surface": "#f8f9ff",
+                    "inverse-primary": "#b6c4ff",
+                    "outline-variant": "#c5c5d3",
+                    "on-tertiary-container": "#ef9900",
+                    "surface-container-high": "#dce9ff",
+                    "secondary": "#006c49",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "primary-container": "#1e3a8a",
+                    "surface-container-low": "#eff4ff",
+                    "on-secondary-fixed": "#002113",
+                    "primary-fixed": "#dce1ff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-surface-variant": "#444651",
+                    "on-surface": "#0b1c30",
+                    "surface-variant": "#d3e4fe",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#3e2400",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "on-tertiary-fixed": "#2a1700",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "secondary-container": "#6cf8bb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "0.5rem",
+                    "base": "4px",
+                    "margin-mobile": "1rem",
+                    "xl": "3rem",
+                    "lg": "2rem",
+                    "md": "1.5rem",
+                    "margin-desktop": "2.5rem",
+                    "gutter": "1.5rem",
+                    "sm": "1rem"
+            },
+            "fontFamily": {
+                    "code-md": ["JetBrains Mono", "monospace"],
+                    "headline-md": ["Inter", "sans-serif"],
+                    "display-lg": ["Inter", "sans-serif"],
+                    "body-lg": ["Inter", "sans-serif"],
+                    "headline-lg": ["Inter", "sans-serif"],
+                    "label-sm": ["Inter", "sans-serif"],
+                    "body-sm": ["Inter", "sans-serif"],
+                    "body-md": ["Inter", "sans-serif"],
+                    "label-md": ["Inter", "sans-serif"],
+                    "headline-lg-mobile": ["Inter", "sans-serif"]
+            },
+            "fontSize": {
+                    "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                    "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                    "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                    "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                    "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                    "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                    "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                    "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                    "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                    "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<!-- 
+  NOTE: Navigation shells (TopNavBar, SideNavBar, BottomNavBar) are explicitly suppressed here 
+  in accordance with the "Automatic Suppression" rule for Transactional/Success splash screens.
+-->
+<body class="bg-background min-h-screen flex items-center justify-center p-4 md:p-6 overflow-hidden relative antialiased text-on-background">
+<!-- Atmospheric Background Elements (Tonal Layers) -->
+<div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-primary-container rounded-full mix-blend-multiply filter blur-[128px] opacity-40"></div>
+<div class="absolute top-1/2 -right-32 w-80 h-80 bg-secondary-container rounded-full mix-blend-multiply filter blur-[100px] opacity-30 transform -translate-y-1/2"></div>
+</div>
+<!-- Main Success Card Canvas -->
+<main class="relative z-10 w-full max-w-[480px] bg-surface-container-lowest rounded-[24px] shadow-[0_12px_32px_rgba(0,0,0,0.08)] border border-outline-variant/30 p-8 md:p-10 flex flex-col items-center text-center animate-[fadeIn_0.5s_ease-out]">
+<!-- Success Icon -->
+<div class="w-20 h-20 rounded-full bg-secondary-container flex items-center justify-center mb-6 shadow-[0_4px_24px_rgba(108,248,187,0.4)]">
+<span class="material-symbols-outlined text-[40px] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Typography: Headers -->
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-3">
+            Order Confirmed
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 max-w-sm">
+            Thank you for choosing PharmaHub 360. Your order has been successfully placed and is now being processed.
+        </p>
+<!-- Data Presentation: Bento-style detail box -->
+<div class="w-full bg-surface border border-outline-variant/50 rounded-xl p-5 mb-8 text-left relative overflow-hidden group hover:border-outline transition-colors duration-300">
+<!-- Subtle accent bar -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary rounded-l-xl"></div>
+<div class="pl-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block mb-1">Order Reference</span>
+<span class="font-code-md text-code-md text-on-surface font-bold text-[18px] block mb-4 tracking-tight">
+                    #ORD-2023-8842
+                </span>
+<div class="h-[1px] w-full bg-outline-variant/40 mb-4"></div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface block mb-0.5">Estimated Delivery</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tomorrow, 10:00 AM - 12:00 PM</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons (Strict styling applied) -->
+<div class="w-full flex flex-col gap-3">
+<!-- Primary Button: Solid Navy -->
+<button class="w-full min-h-[44px] py-3.5 px-6 bg-primary text-on-primary font-label-md text-label-md rounded-xl hover:bg-on-primary-fixed-variant shadow-sm transition-all duration-200 flex items-center justify-center gap-2 group active:scale-[0.98]">
+<span>View Order Status</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<!-- Secondary Button: Healing Green Outline -->
+<button class="w-full min-h-[44px] py-3.5 px-6 border-[1.5px] border-secondary text-secondary font-label-md text-label-md rounded-xl hover:bg-surface-container-low hover:text-on-secondary-fixed active:bg-surface-container transition-all duration-200 active:scale-[0.98]">
+                Return to Home
+            </button>
+</div>
+</main>
+<style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</body></html>

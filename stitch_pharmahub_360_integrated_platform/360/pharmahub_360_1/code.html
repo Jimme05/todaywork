@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PharmaHub 360 - Symptom Checker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "inverse-primary": "#b6c4ff",
+                    "surface-tint": "#4059aa",
+                    "surface-dim": "#cbdbf5",
+                    "error-container": "#ffdad6",
+                    "primary": "#00236f",
+                    "outline": "#757682",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffddb8",
+                    "inverse-surface": "#213145",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container": "#e5eeff",
+                    "on-error": "#ffffff",
+                    "on-background": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "outline-variant": "#c5c5d3",
+                    "on-error-container": "#93000a",
+                    "secondary": "#006c49",
+                    "on-secondary-fixed": "#002113",
+                    "secondary-container": "#6cf8bb",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "primary-container": "#1e3a8a",
+                    "surface-bright": "#f8f9ff",
+                    "tertiary-container": "#5c3800",
+                    "on-primary-fixed-variant": "#264191",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary-container": "#ef9900",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#00164e",
+                    "surface-container-high": "#dce9ff",
+                    "surface": "#f8f9ff",
+                    "background": "#f8f9ff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "primary-fixed": "#dce1ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-primary-container": "#90a8ff",
+                    "on-surface-variant": "#444651",
+                    "on-secondary-container": "#00714d",
+                    "inverse-on-surface": "#eaf1ff",
+                    "tertiary": "#3e2400",
+                    "on-tertiary-fixed": "#2a1700",
+                    "surface-container-low": "#eff4ff",
+                    "on-secondary-fixed-variant": "#005236"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "1.5rem",
+                    "base": "4px",
+                    "sm": "1rem",
+                    "lg": "2rem",
+                    "margin-mobile": "1rem",
+                    "margin-desktop": "2.5rem",
+                    "gutter": "1.5rem",
+                    "xs": "0.5rem",
+                    "xl": "3rem"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "code-md": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar (Shared Component) -->
+<nav class="sticky top-0 z-50 w-full flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface border-b border-outline-variant shadow-none">
+<div class="flex items-center gap-md">
+<span class="text-headline-md font-headline-md text-primary tracking-tight">PharmaHub 360</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#">Health Profile</a>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors text-on-surface">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="h-10 px-sm flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors text-on-surface font-label-md text-label-md gap-xs">
+<img alt="User profile avatar" class="w-7 h-7 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA231HmgwrInRuI1yJwNjuxs72hWrUUiyW1J3ur5b7sOfJJqWfa6_vvwZ8TXoDmZsh2LXA-G19lx75t_oo0tjhC7-TuGNYfbw5KfEUPmWAtHoeXjqH8endMfGTbXtH0ZXDPRCXBZNsez3h5oSaoJdI3hhRvJdheo3w8GyQPAzq7VjefUElntc-SOcHCaV7TiirKEpQWbzt0YsPYB06AGQHJQ9Uf0x84ALEoq7SLzZuzDe0cMO5kSAKxZZaeKA1MvrbJNjEbdSz1TtyA"/>
+<span class="hidden sm:inline">Account</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop pt-lg pb-xl">
+<!-- Search Input Section -->
+<section class="max-w-3xl mx-auto mb-xl">
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-base block" for="symptom-search">ค้นหาอาการหรือตัวยา</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-primary">search</span>
+<input class="w-full h-[52px] pl-[48px] pr-sm bg-surface-container-lowest border-2 border-primary rounded-lg font-body-lg text-body-lg text-on-surface shadow-[0px_4px_12px_rgba(30,58,138,0.05)] focus:outline-none focus:ring-4 focus:ring-primary-container/20 transition-all" id="symptom-search" type="text" value="ท้องร่วง"/>
+<button class="absolute right-sm top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-variant text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</section>
+<!-- Symptom Results Header (Bento Style Card) -->
+<section class="mb-xl">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col md:flex-row relative">
+<!-- Color Bar Accent -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="p-md md:p-lg flex-1">
+<div class="flex items-start gap-md mb-md">
+<div class="w-14 h-14 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[32px]">coronavirus</span>
+</div>
+<div>
+<span class="inline-block px-xs py-[2px] bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm rounded mb-xs border border-outline-variant/30">รหัสอาการ: S006</span>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-base tracking-tight">อาการ: ท้องเสีย</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+                                ภาวะที่มีการถ่ายอุจจาระเหลวหรือเป็นน้ำตั้งแต่ 3 ครั้งขึ้นไปใน 1 วัน หรือถ่ายเป็นมูกเลือด 1 ครั้งขึ้นไป มักเกิดจากการติดเชื้อแบคทีเรีย ไวรัส หรือปรสิตในระบบทางเดินอาหาร ส่งผลให้ร่างกายสูญเสียน้ำและเกลือแร่อย่างรวดเร็ว
+                            </p>
+</div>
+</div>
+</div>
+<!-- Clinical Advice Box -->
+<div class="bg-surface-container-low p-md md:p-lg border-t md:border-t-0 md:border-l border-outline-variant/50 md:w-1/3 flex flex-col justify-center">
+<h3 class="font-label-md text-label-md text-primary mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[20px] text-secondary">medical_information</span> 
+                        คำแนะนำเบื้องต้น
+                    </h3>
+<ul class="font-body-sm text-body-sm text-on-surface space-y-2 list-none">
+<li class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary mt-[2px]">check_circle</span>
+<span>ดื่มน้ำเกลือแร่ (ORS) ทีละน้อยแต่บ่อยครั้ง เพื่อชดเชยน้ำที่สูญเสียไป</span>
+</li>
+<li class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary mt-[2px]">check_circle</span>
+<span>รับประทานอาหารอ่อน ย่อยง่าย เช่น โจ๊ก ข้าวต้ม</span>
+</li>
+<li class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-[16px] text-error mt-[2px]">warning</span>
+<span>หากมีไข้สูง ถ่ายเป็นมูกเลือด หรืออาเจียนรุนแรง ควรรีบพบแพทย์</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Related Products Section -->
+<section>
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">ผลิตภัณฑ์ที่เกี่ยวข้อง</h2>
+<a class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors flex items-center gap-1" href="#">
+                    ดูทั้งหมด <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Product Card 1 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group hover:shadow-[0px_4px_12px_rgba(30,58,138,0.05)] transition-all duration-300 flex flex-col">
+<div class="relative aspect-square bg-surface-bright p-sm flex items-center justify-center border-b border-outline-variant/30">
+<div class="absolute top-sm left-sm z-10">
+<span class="inline-block bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-sm py-[4px] rounded-full">มีสินค้าในสต็อก</span>
+</div>
+<img alt="Product image" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="A clean, clinical product photography shot of a white medicine bottle on a pristine white background. The bottle represents an antacid or digestive medicine. High-key lighting emphasizes hygiene and trust. The overall aesthetic is bright, professional, and aligned with a modern healthcare app interface with subtle blue and green undertones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdqsjOeyO8tZp1TC4zuAWmMTYalvKGefcv4XGmll0Cgsl9e28aEipqUd6PDPY2Q8JR0xYrNVBCjpPIyB5ClMediFQ0CMxI7EYPbwK3XsxtBC4BrNhIKHt_QHA4wcEFc2zS1YnAEPfdWkNLXjaYwDHxM4t-7J38fzX58hVzu0nw_512j8yb0xVEXhQIgQKeHa-reoKUe0h8itUhC_pUohu2uqsKmuSIWFr3EDmigqZ8xWw6zlWxLwqakkwlSf1df7YF-hp37Z3RjDAZ"/>
+</div>
+<div class="p-md flex flex-col flex-1 justify-between gap-md">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">รหัสสินค้า: P010</p>
+<h3 class="font-label-md text-label-md text-on-surface line-clamp-2 leading-tight">ยาธาตุน้ำขาว (P010) - บรรเทาอาการท้องเสียและปวดท้อง</h3>
+</div>
+<div class="mt-auto">
+<p class="font-headline-md text-headline-md text-primary mb-sm">฿55.00</p>
+<button class="w-full h-[44px] bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-lg flex items-center justify-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                เพิ่มลงตะกร้า
+                            </button>
+</div>
+</div>
+</article>
+<!-- Product Card 2 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group hover:shadow-[0px_4px_12px_rgba(30,58,138,0.05)] transition-all duration-300 flex flex-col">
+<div class="relative aspect-square bg-surface-bright p-sm flex items-center justify-center border-b border-outline-variant/30">
+<div class="absolute top-sm left-sm z-10">
+<span class="inline-block bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-sm py-[4px] rounded-full">มีสินค้าในสต็อก</span>
+</div>
+<img alt="Product image" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="A crisp, high-resolution product photo of a premium probiotics supplement box and blister pack. The packaging is sleek and modern, featuring a predominantly white design. The lighting is soft and diffused, creating subtle shadows that ground the product on a bright surface. The vibe is clinical, trustworthy, yet approachable for a consumer." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwCUa7218wumDZFj5Y4AoAQFdBpnREC43RG68hq4wU_LNqWWDABjhpABLTa6ILY_lktK4VrQf8XJFRveZDk93sL4SjKFZKViSOwbr0S31n_89Yorrqn5DkIyEwl-pQy7S7uZ1qjrQqVLh4kZFCLmNyG9Pc-7IunF-zuny2WEdhOU8pvCUcBM7p4THjUZiwPcyb8QBfZO1eLJM3SuvCkdTpmVkiPz_xvDkAuICrXk7YfByUOQ85L369IL6uvFcpVC9Srd0wrwITEYuE"/>
+</div>
+<div class="p-md flex flex-col flex-1 justify-between gap-md">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">รหัสสินค้า: P013</p>
+<h3 class="font-label-md text-label-md text-on-surface line-clamp-2 leading-tight">โปรไบโอติกส์ (P013) - ปรับสมดุลลำไส้ ชนิดแคปซูล</h3>
+</div>
+<div class="mt-auto">
+<p class="font-headline-md text-headline-md text-primary mb-sm">฿850.00</p>
+<button class="w-full h-[44px] bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-lg flex items-center justify-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                เพิ่มลงตะกร้า
+                            </button>
+</div>
+</div>
+</article>
+<!-- Product Card 3 (Placeholder for layout demonstration) -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group hover:shadow-[0px_4px_12px_rgba(30,58,138,0.05)] transition-all duration-300 flex flex-col opacity-75">
+<div class="relative aspect-square bg-surface-bright p-sm flex items-center justify-center border-b border-outline-variant/30">
+<div class="absolute top-sm left-sm z-10">
+<span class="inline-block bg-surface-container text-on-surface-variant font-label-sm text-label-sm px-sm py-[4px] rounded-full border border-outline-variant/50">สินค้าหมด</span>
+</div>
+<div class="w-24 h-24 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant/50">
+<span class="material-symbols-outlined text-[40px]">medication</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-1 justify-between gap-md">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">รหัสสินค้า: P045</p>
+<h3 class="font-label-md text-label-md text-on-surface line-clamp-2 leading-tight">ผงเกลือแร่ (ORS) รสส้ม</h3>
+</div>
+<div class="mt-auto">
+<p class="font-headline-md text-headline-md text-on-surface-variant mb-sm">฿15.00</p>
+<button class="w-full h-[44px] bg-surface-variant text-on-surface-variant font-label-md text-label-md rounded-lg flex items-center justify-center gap-xs cursor-not-allowed" disabled="">
+                                แจ้งเตือนเมื่อมีสินค้า
+                            </button>
+</div>
+</div>
+</article>
+</div>
+</section>
+</main>
+</body></html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Order Detail - PharmaHub 360</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#5c3800",
+                        "inverse-on-surface": "#eaf1ff",
+                        "background": "#f8f9ff",
+                        "primary": "#00236f",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#4059aa",
+                        "on-background": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-primary-container": "#90a8ff",
+                        "on-secondary-container": "#00714d",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "surface-container": "#e5eeff",
+                        "on-primary-fixed": "#00164e",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffddb8",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed": "#6ffbbe",
+                        "outline": "#757682",
+                        "surface-bright": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "inverse-primary": "#b6c4ff",
+                        "outline-variant": "#c5c5d3",
+                        "on-tertiary-container": "#ef9900",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#006c49",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "primary-container": "#1e3a8a",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary-fixed": "#002113",
+                        "primary-fixed": "#dce1ff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-surface-variant": "#444651",
+                        "on-surface": "#0b1c30",
+                        "surface-variant": "#d3e4fe",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#3e2400",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-tertiary-fixed": "#2a1700",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "secondary-container": "#6cf8bb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "0.5rem",
+                        "base": "4px",
+                        "margin-mobile": "1rem",
+                        "xl": "3rem",
+                        "lg": "2rem",
+                        "md": "1.5rem",
+                        "margin-desktop": "2.5rem",
+                        "gutter": "1.5rem",
+                        "sm": "1rem"
+                    },
+                    "fontFamily": {
+                        "code-md": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex antialiased">
+<!-- SideNavBar (Shared Component Template) -->
+<aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low border-r border-outline-variant flex flex-col py-lg px-xs z-40 hidden md:flex">
+<!-- Header -->
+<div class="px-md mb-xl">
+<h1 class="font-headline-md text-headline-md font-bold text-primary mb-base">Admin Panel</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Terminal ID: 0824</p>
+</div>
+<!-- Main Navigation -->
+<nav class="flex-1 flex flex-col gap-xs px-xs">
+<!-- Dashboard (Inactive) -->
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<!-- Inventory (Inactive) -->
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<!-- Order Queue (Active) -->
+<a class="flex items-center gap-sm px-md py-sm bg-secondary-container text-on-secondary-container rounded-xl scale-95 transition-transform duration-150 shadow-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-label-md text-label-md">Order Queue</span>
+</a>
+<!-- Customer CRM (Inactive) -->
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">group</span>
+<span class="font-label-md text-label-md">Customer CRM</span>
+</a>
+<!-- Reports (Inactive) -->
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<!-- Settings (Inactive) -->
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<!-- CTA -->
+<div class="px-md mb-lg mt-auto">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-sm rounded-full hover:bg-primary-container hover:text-on-primary-container transition-colors min-h-[44px] flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Prescription
+            </button>
+</div>
+<!-- Footer Navigation -->
+<div class="mt-auto border-t border-outline-variant pt-sm px-xs flex flex-col gap-xs">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-error hover:bg-error-container transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-0 md:ml-72 bg-surface min-h-screen p-margin-mobile md:p-margin-desktop overflow-y-auto">
+<!-- Top Action Bar (Contextual) -->
+<div class="flex items-center justify-between mb-lg pb-sm border-b border-outline-variant">
+<div class="flex items-center gap-sm">
+<button class="p-xs text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-sm">
+                        Order #ORD-20231102-004
+                        <span class="inline-flex items-center px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm border border-tertiary-fixed-dim">
+                            Pending Shipment
+                        </span>
+</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-base">Placed on Nov 2, 2023 • 14:30 PM</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm border border-outline text-on-surface font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors min-h-[44px]">
+                    Print Invoice
+                </button>
+</div>
+</div>
+<!-- 12-Column Grid Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+<!-- Left Column: Order Items & Payment (Span 8) -->
+<div class="xl:col-span-8 flex flex-col gap-gutter">
+<!-- Order Items Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-md py-sm border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h3 class="font-label-md text-label-md text-on-surface">Order Items</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 Items</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-lowest font-label-sm text-label-sm text-on-surface-variant">
+<th class="px-md py-sm font-medium">Item Description</th>
+<th class="px-md py-sm font-medium">SKU</th>
+<th class="px-md py-sm font-medium text-right">Qty</th>
+<th class="px-md py-sm font-medium text-right">Unit Price</th>
+<th class="px-md py-sm font-medium text-right">Total</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors h-[52px]">
+<td class="px-md py-sm flex items-center gap-sm">
+<div class="w-10 h-10 bg-surface-container rounded border border-outline-variant flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">medication</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Amoxicillin 500mg Capsules</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Prescription Required</p>
+</div>
+</td>
+<td class="px-md py-sm font-code-md text-code-md text-on-surface-variant">RX-AMX-500</td>
+<td class="px-md py-sm text-right">2</td>
+<td class="px-md py-sm text-right">฿120.00</td>
+<td class="px-md py-sm text-right font-label-md text-label-md">฿240.00</td>
+</tr>
+<tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors h-[52px]">
+<td class="px-md py-sm flex items-center gap-sm">
+<div class="w-10 h-10 bg-surface-container rounded border border-outline-variant flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">vaccines</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Loratadine 10mg Tablets</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Over the counter</p>
+</div>
+</td>
+<td class="px-md py-sm font-code-md text-code-md text-on-surface-variant">OTC-LOR-010</td>
+<td class="px-md py-sm text-right">1</td>
+<td class="px-md py-sm text-right">฿85.00</td>
+<td class="px-md py-sm text-right font-label-md text-label-md">฿85.00</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors h-[52px]">
+<td class="px-md py-sm flex items-center gap-sm">
+<div class="w-10 h-10 bg-surface-container rounded border border-outline-variant flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">sanitizer</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Medical Grade Hand Sanitizer 500ml</p>
+</div>
+</td>
+<td class="px-md py-sm font-code-md text-code-md text-on-surface-variant">SUP-HSN-500</td>
+<td class="px-md py-sm text-right">3</td>
+<td class="px-md py-sm text-right">฿150.00</td>
+<td class="px-md py-sm text-right font-label-md text-label-md">฿450.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Payment Details & Proof -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col md:flex-row">
+<!-- Breakdown -->
+<div class="flex-1 p-md border-b md:border-b-0 md:border-r border-outline-variant">
+<h3 class="font-label-md text-label-md text-on-surface mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">payments</span>
+                            Payment Breakdown
+                        </h3>
+<div class="space-y-sm mt-md font-body-md text-body-md">
+<div class="flex justify-between text-on-surface-variant">
+<span>Subtotal</span>
+<span>฿775.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Shipping (Express)</span>
+<span>฿50.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Discount (Promo Code)</span>
+<span class="text-secondary">-฿25.00</span>
+</div>
+<div class="pt-sm border-t border-outline-variant mt-sm flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface">Total Amount</span>
+<span class="font-headline-md text-headline-md text-primary">฿800.00</span>
+</div>
+</div>
+</div>
+<!-- Proof Image -->
+<div class="flex-1 p-md bg-surface-container-low flex flex-col items-center justify-center">
+<div class="w-full max-w-[200px] bg-surface-container-lowest rounded-lg border border-outline-variant p-base shadow-sm relative group cursor-pointer">
+<img alt="Bank Transfer Receipt" class="w-full h-auto rounded object-cover" data-alt="A close up view of a digital bank transfer receipt displayed on a sleek, modern smartphone screen. The receipt shows a successful transaction to PharmaHub 360, with a green checkmark icon. The lighting is clean and professional, highlighting the high-resolution details of the screen interface against a minimalist, light-mode background. The aesthetic is secure, trustworthy, and clinical." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAakmt8NNZdiwwEXti0KK5nN-Ujzbcc3a4xMSobpnD8cHgm_Ph6H3pg6KZJAWDykEK1taG6bAF446k-9hqiSVON1L0MB7RV33X8hoNQ2N-WarEnS2pDVYStPlah6eHfl4GUEurPyzVIHBnH1bPqJDD090teNhEg-8eeeXgHeaPrV_72tfmrAqfYkTLUB5KfCdrPSBBy2rvO-lkJ3Nf5FvaBFDaBct8zPKKsCts4LpfffPSkoQS1Q3JbDTYgxwRg7UCo0PJun47jhfN6"/>
+<!-- Hover Overlay for Image -->
+<div class="absolute inset-0 bg-on-surface/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-surface-container-lowest" style="font-size: 32px;">zoom_in</span>
+</div>
+</div>
+<p class="mt-sm font-label-sm text-label-sm text-secondary flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+                            Payment Verified by System
+                        </p>
+</div>
+</section>
+</div>
+<!-- Right Column: Customer Info & Actions (Span 4) -->
+<div class="xl:col-span-4 flex flex-col gap-gutter">
+<!-- Action Panel (Crucial Task) -->
+<section class="bg-primary-container rounded-xl p-md border border-primary-fixed shadow-md relative overflow-hidden">
+<!-- Subtle background decoration -->
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-primary rounded-full opacity-10 blur-xl"></div>
+<h3 class="font-headline-md text-headline-md text-on-primary-container mb-md relative z-10">Update Status</h3>
+<form class="flex flex-col gap-md relative z-10" id="fulfillmentForm" onsubmit="event.preventDefault(); submitFulfillment();">
+<div class="bg-surface-container-lowest rounded-lg p-sm border border-primary/20">
+<label class="block font-label-sm text-label-sm text-primary mb-xs" for="trackingNumber">Courier Tracking Number</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-[20px]">local_shipping</span>
+<input class="w-full pl-xl pr-sm py-2 border border-outline-variant rounded bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-code-md text-code-md text-on-surface placeholder:text-outline/50" id="trackingNumber" placeholder="e.g. TH1234567890" required="" type="text"/>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-full hover:bg-surface-tint hover:shadow-lg transition-all min-h-[44px] flex items-center justify-center gap-sm" id="submitBtn" type="submit">
+<span class="material-symbols-outlined text-[20px]" id="btnIcon">check_circle</span>
+<span id="btnText">Mark as "Shipped"</span>
+</button>
+</form>
+</section>
+<!-- Customer Details -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+<h3 class="font-label-md text-label-md text-on-surface mb-md border-b border-outline-variant pb-xs flex items-center gap-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">person</span>
+                        Customer Information
+                    </h3>
+<div class="flex items-start gap-md mb-md">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary font-headline-md">
+                            SC
+                        </div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Somchai Chokdee</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-[16px]">mail</span>
+                                somchai.c@example.com
+                            </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-[16px]">call</span>
+                                +66 81 234 5678
+                            </p>
+</div>
+</div>
+</section>
+<!-- Shipping Address -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+<h3 class="font-label-md text-label-md text-on-surface mb-md border-b border-outline-variant pb-xs flex items-center gap-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">location_on</span>
+                        Shipping Address
+                    </h3>
+<div class="font-body-md text-body-md text-on-surface leading-relaxed">
+<p class="font-medium">Home</p>
+<p class="text-on-surface-variant mt-1">
+                            123/45 Sukhumvit Road, Soi 21<br/>
+                            Khlong Toei Nuea, Watthana<br/>
+                            Bangkok 10110<br/>
+                            Thailand
+                        </p>
+</div>
+<div class="mt-sm p-sm bg-surface-container-low rounded-lg border border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">Delivery Note:</p>
+<p class="font-body-sm text-body-sm text-on-surface italic">"Please leave package at the front desk lobby."</p>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Simple Interaction Script -->
+<script>
+        function submitFulfillment() {
+            const btn = document.getElementById('submitBtn');
+            const icon = document.getElementById('btnIcon');
+            const text = document.getElementById('btnText');
+            const input = document.getElementById('trackingNumber');
+
+            if(input.value.trim() === '') return;
+
+            // Loading state
+            btn.classList.remove('bg-primary', 'hover:bg-surface-tint');
+            btn.classList.add('bg-outline', 'cursor-not-allowed');
+            icon.innerText = 'sync';
+            icon.classList.add('animate-spin');
+            text.innerText = 'Processing...';
+
+            // Simulate API call
+            setTimeout(() => {
+                btn.classList.remove('bg-outline', 'cursor-not-allowed');
+                btn.classList.add('bg-secondary', 'text-on-secondary');
+                icon.classList.remove('animate-spin');
+                icon.innerText = 'done_all';
+                text.innerText = 'Status Updated';
+                
+                // Reset after 3 seconds
+                setTimeout(() => {
+                    btn.classList.remove('bg-secondary', 'text-on-secondary');
+                    btn.classList.add('bg-primary', 'hover:bg-surface-tint');
+                    icon.innerText = 'check_circle';
+                    text.innerText = 'Mark as "Shipped"';
+                    input.value = ''; // clear input
+                }, 3000);
+
+            }, 1200);
+        }
+    </script>
+</body></html>
