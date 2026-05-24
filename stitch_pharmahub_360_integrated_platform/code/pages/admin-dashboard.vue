@@ -87,14 +87,17 @@
             <div class="w-full h-[220px] relative flex items-end pt-sm border-b border-l border-outline-variant">
               <!-- Custom Responsive Bar Chart -->
               <div class="flex-1 flex justify-around items-end h-full px-sm pb-base">
-                <div v-for="bar in chartData" :key="bar.date" class="flex flex-col items-center gap-xs w-full max-w-[40px] group relative">
-                  <div class="absolute -top-8 bg-on-background text-background text-[11px] font-bold px-xs py-[2px] rounded opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                <div v-for="bar in chartData" :key="bar.date" class="flex flex-col items-center w-full max-w-[40px] group relative h-full justify-end">
+                  <div class="absolute -top-8 bg-on-background text-background text-[11px] font-bold px-xs py-[2px] rounded opacity-0 group-hover:opacity-100 transition-opacity z-10 whitespace-nowrap">
                     ฿{{ bar.amount }}
                   </div>
-                  <div 
-                    class="w-full bg-primary/70 group-hover:bg-primary rounded-t transition-all"
-                    :style="{ height: `${Math.max(bar.percentage, 8)}%` }"
-                  ></div>
+                  <!-- Bar Wrapper with explicit height to resolve CSS percentage collapse -->
+                  <div class="w-full h-[140px] flex items-end">
+                    <div 
+                      class="w-full bg-primary/70 group-hover:bg-primary rounded-t transition-all"
+                      :style="{ height: `${Math.max(bar.percentage, 8)}%` }"
+                    ></div>
+                  </div>
                   <span class="text-[10px] text-on-surface-variant truncate w-full text-center mt-xs">{{ bar.label }}</span>
                 </div>
               </div>
