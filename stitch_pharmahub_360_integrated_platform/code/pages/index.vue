@@ -1,3 +1,4 @@
+
 <template>
   <div class="min-h-screen bg-background text-on-background flex items-center justify-center px-margin-mobile md:px-margin-desktop">
     <div class="max-w-xl w-full bg-surface-container-lowest border border-outline-variant rounded-2xl p-lg shadow-sm text-center">
